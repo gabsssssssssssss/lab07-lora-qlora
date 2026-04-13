@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+llama2-lora-output/
+llama2-lora-adapter/
+*.pt
+*.bin
+*.safetensors
