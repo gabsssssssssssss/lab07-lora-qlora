@@ -1,0 +1,6 @@
+{"instruction": "O que é load_best_model_at_end?", "output": "load_best_model_at_end=True carrega o checkpoint com melhor validação ao final, em vez do último checkpoint."}
+{"instruction": "Por que usar paged_adamw_32bit?", "output": "paged_adamw_32bit transfere estados do otimizador da GPU para CPU, evitando picos de VRAM durante o treinamento."}
+{"instruction": "O que é o Accelerate?", "output": "Accelerate abstrai distribuição do treinamento entre múltiplas GPUs, TPUs ou CPU com mixed precision automático."}
+{"instruction": "O que é tokenização em LLMs?", "output": "Tokenização converte texto em tokens usando BPE ou SentencePiece, balanceando vocabulário com granularidade."}
+{"instruction": "Como LoRA preserva conhecimento original?", "output": "LoRA congela completamente os pesos W0 e adiciona ΔW=BA em paralelo, sem modificar os pesos originais."}
+{"instruction": "O que é TaskType.CAUSAL_LM?", "output": "TaskType.CAUSAL_LM especifica modelagem causal de linguagem, configurando corretamente como o LoRA é aplicado."}

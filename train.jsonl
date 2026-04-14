@@ -1,0 +1,49 @@
+{"instruction": "O que é group_by_length?", "output": "group_by_length=True agrupa sequências de tamanho similar no batch, minimizando padding e aumentando eficiência."}
+{"instruction": "Como device_map=auto funciona?", "output": "device_map=auto distribui automaticamente as camadas entre GPU, CPU e disco conforme a memória disponível."}
+{"instruction": "O que é o campo output no dataset?", "output": "O campo output contém a resposta esperada do modelo para cada instrução, sendo o alvo do treinamento supervisionado."}
+{"instruction": "O que é NF4?", "output": "NF4 é um tipo de quantização otimizado para pesos com distribuição normal, distribuindo os 16 valores de 4-bit de forma não uniforme."}
+{"instruction": "O que é lora_alpha?", "output": "lora_alpha é o fator de escala do LoRA. Com alpha=16 e r=64, o fator de escala é 0.25, controlando a magnitude das atualizações."}
+{"instruction": "O que é eval_strategy?", "output": "eval_strategy define quando avaliar no conjunto de validação, por steps ou por época, monitorando a generalização."}
+{"instruction": "Como avaliar um modelo fine-tunado?", "output": "Use métricas como perplexidade, BLEU e ROUGE para geração de texto, além de benchmarks específicos do domínio."}
+{"instruction": "O que é QLoRA?", "output": "QLoRA combina quantização 4-bit do modelo base com adaptadores LoRA treináveis em fp16, reduzindo o uso de VRAM em até 4x."}
+{"instruction": "O que é top_p na geração?", "output": "top_p seleciona tokens cuja probabilidade acumulada excede p, balanceando diversidade e qualidade na geração."}
+{"instruction": "Para que serve BitsAndBytesConfig?", "output": "BitsAndBytesConfig configura a quantização do modelo, definindo load_in_4bit, tipo nf4, dtype de computação e double quantization."}
+{"instruction": "O que é causal language modeling?", "output": "CLM prediz o próximo token dado os anteriores, sendo o objetivo de pré-treinamento de modelos como GPT e Llama."}
+{"instruction": "O que é use_cache=False?", "output": "use_cache=False desativa o KV cache durante o treino, necessário ao usar gradient checkpointing."}
+{"instruction": "O que são target_modules no LoRA?", "output": "target_modules define quais camadas recebem adaptadores LoRA, como q_proj, k_proj, v_proj e camadas FFN no Llama."}
+{"instruction": "Como evitar overfitting no fine-tuning?", "output": "Use dropout no LoRA, weight decay, monitore a loss de validação e garanta diversidade suficiente no dataset."}
+{"instruction": "O que é o scheduler cosine?", "output": "O scheduler cosine faz a taxa de aprendizado decair em curva de cosseno, resultando em melhor convergência ao final do treino."}
+{"instruction": "Por que usar EOS como PAD token?", "output": "Modelos como Llama sem PAD dedicado usam EOS como PAD para permitir batching de sequências de tamanho diferente."}
+{"instruction": "O que é gradient checkpointing?", "output": "Gradient checkpointing troca memória GPU por recomputação de ativações no backward, reduzindo VRAM significativamente."}
+{"instruction": "Como o TRL simplifica o fine-tuning?", "output": "TRL oferece SFTTrainer com suporte nativo a PEFT, formatação de prompts e todas otimizações para fine-tuning eficiente."}
+{"instruction": "Como funciona num_train_epochs?", "output": "num_train_epochs define quantas vezes o modelo vê todo o dataset. Com 3 épocas cada exemplo é processado 3 vezes."}
+{"instruction": "O que é double quantization?", "output": "Double quantization quantiza também as constantes de quantização de fp32 para 8-bit, economizando memória adicional."}
+{"instruction": "O que é per_device_train_batch_size?", "output": "Define exemplos processados por GPU por step. Com batch=4 e accumulation=4, o batch efetivo é 16."}
+{"instruction": "O que é LoRA?", "output": "LoRA congela os pesos originais e treina apenas matrizes menores A e B em paralelo, reduzindo drasticamente os parâmetros treináveis."}
+{"instruction": "Como funciona o rank r no LoRA?", "output": "O rank r define a dimensão das matrizes A e B. r=64 oferece boa capacidade de adaptação com custo moderado de parâmetros."}
+{"instruction": "O que é save_total_limit?", "output": "save_total_limit=2 mantém apenas os 2 checkpoints mais recentes, evitando que o disco seja preenchido."}
+{"instruction": "O que é bias=none no LoRA?", "output": "bias=none instrui o LoRA a não treinar parâmetros de bias, economizando parâmetros adicionais."}
+{"instruction": "Como funciona o dropout no LoRA?", "output": "lora_dropout zera aleatoriamente uma fração das ativações LoRA durante o treino, reduzindo overfitting."}
+{"instruction": "O que é formatting_func no SFTTrainer?", "output": "formatting_func é uma função que formata cada exemplo do dataset no template de prompt desejado antes do treinamento."}
+{"instruction": "Vantagens do QLoRA sobre LoRA puro?", "output": "QLoRA adiciona quantização 4-bit ao modelo base, reduzindo VRAM de 14GB para 4GB no Llama 2 7B."}
+{"instruction": "O que é mixed precision training?", "output": "Mixed precision usa fp16 para forward e backward, mantendo pesos em fp32, reduzindo memória e acelerando o treinamento."}
+{"instruction": "O que é pretraining_tp=1?", "output": "pretraining_tp=1 desativa tensor parallelism, necessário durante fine-tuning para gradientes fluírem corretamente."}
+{"instruction": "Como funciona weight_decay?", "output": "Weight decay é regularização L2 que penaliza pesos grandes, incentivando pesos menores e prevenindo overfitting."}
+{"instruction": "Como funciona o bias none no LoraConfig?", "output": "Com bias=none o LoRA não treina parâmetros de bias das camadas, mantendo apenas as matrizes A e B treináveis."}
+{"instruction": "O que é transfer learning em NLP?", "output": "Transfer learning usa modelo pré-treinado como base e adapta para tarefa específica com menos dados e custo computacional."}
+{"instruction": "O que print_trainable_parameters mostra?", "output": "Exibe total de parâmetros, quantos são treináveis e a porcentagem. Com LoRA r=64 no Llama 2 7B, tipicamente 1-2% são treináveis."}
+{"instruction": "O que é warmup_ratio?", "output": "warmup_ratio define a fração inicial do treino onde a taxa de aprendizado aumenta gradualmente, evitando instabilidade."}
+{"instruction": "O que é PEFT?", "output": "PEFT treina apenas uma pequena fração dos parâmetros mantendo os demais congelados, reduzindo custo computacional no fine-tuning."}
+{"instruction": "Como monitorar com TensorBoard?", "output": "Com report_to=tensorboard e logging_steps=25, o trainer registra métricas a cada 25 steps para visualização."}
+{"instruction": "O que é trust_remote_code?", "output": "trust_remote_code=True permite executar código personalizado do modelo no Hub, necessário para arquiteturas customizadas."}
+{"instruction": "O que é padding_side right?", "output": "padding_side=right adiciona padding ao final das sequências, preferível para modelos causais como Llama."}
+{"instruction": "O que é um dataset de instrução?", "output": "Dataset de instrução contém pares de instrução e output esperado, usado no fine-tuning supervisionado."}
+{"instruction": "O que é repetition_penalty?", "output": "repetition_penalty penaliza tokens repetidos na geração, com valor 1.1 aplicando penalidade suave para reduzir repetições."}
+{"instruction": "O que é o Llama 2?", "output": "Llama 2 é uma família de LLMs open-source da Meta com 7B, 13B e 70B parâmetros, amplamente usado como base para fine-tuning."}
+{"instruction": "Como funciona fp16 no treino?", "output": "fp16=True ativa mixed precision com float16 para operações, mantendo pesos master em fp32 para estabilidade."}
+{"instruction": "Como funciona o SFTTrainer?", "output": "SFTTrainer orquestra o fine-tuning supervisionado aceitando datasets, configurações LoRA e TrainingArguments de forma simplificada."}
+{"instruction": "O que é gradient accumulation?", "output": "Gradient accumulation acumula gradientes de múltiplos mini-batches antes de atualizar pesos, simulando batch maior."}
+{"instruction": "O que é formato JSONL?", "output": "JSONL tem cada linha como um JSON independente, ideal para datasets de ML por permitir leitura linha a linha."}
+{"instruction": "Como gerar dataset sintético?", "output": "Use LLMs como GPT para criar pares instrução-resposta, defina prompts de sistema, gere em lote e salve em JSONL."}
+{"instruction": "Qual o formato de prompt do Llama 2?", "output": "Llama 2 usa: <s>[INST] instrução [/INST] resposta </s>, com tokens especiais delimitando instrução e resposta."}
+{"instruction": "Como salvar um adaptador LoRA?", "output": "Use trainer.model.save_pretrained para salvar apenas as matrizes A e B, ocupando muito menos espaço que o modelo completo."}
